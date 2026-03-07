@@ -9,45 +9,62 @@ $bio = $_POST['bio'];
 
 $hobbies = "";
 if(isset($_POST['hobbies'])){
-$hobbies = implode(", ", $_POST['hobbies']);
+    $hobbies = implode(", ", $_POST['hobbies']);
 }
 
-$image = $_FILES['image']['name'];
-$temp = $_FILES['image']['tmp_name'];
+$image_name = $_FILES['profile_image']['name'];
+$image_tmp = $_FILES['profile_image']['tmp_name'];
 
-$upload_folder  = "uploads/" . $image;
+$upload_folder = "uploads/";
 
-move_uploaded_file($temp, $folder);
+if (!is_dir($upload_folder)) {
+    mkdir($upload_folder, 0777, true);
+}
+
+
+move_uploaded_file($image_tmp, $upload_folder . $image_name);
 
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Generated Profile</title>
+
+<meta charset="UTF-8">
+<title>User Profile</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css&quot; rel="stylesheet">
+<link rel="stylesheet" href="stylepfp.css">
+
 </head>
 
 <body>
 
-<h2>Generated Profile</h2>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+        <div class="profile-card">
+            <img src="uploads/<?php echo $image_name; ?>" class="profile-img">
 
-<img src="<?php echo $folder; ?>" width="150"><br><br>
+            <h3><?php echo $fullname; ?></h3>
 
-<b>Full Name:</b> <?php echo $fullname; ?><br><br>
+            <hr>
 
-<b>Age:</b> <?php echo $age; ?><br><br>
+            <p><b>Age:</b> <?php echo $age; ?></p>
+            <p><b>Course:</b> <?php echo $course; ?></p>
+            <p><b>Email:</b> <?php echo $email; ?></p>
+            <p><b>Gender:</b> <?php echo $gender; ?></p>
+            <p><b>Hobbies:</b> <?php echo $hobbies; ?></p>
 
-<b>Course:</b> <?php echo $course; ?><br><br>
+            <p><b>Biography:</b><br>
+            <?php echo $bio; ?>
+            </p>
 
-<b>Email:</b> <?php echo $email; ?><br><br>
-
-<b>Gender:</b> <?php echo $gender; ?><br><br>
-
-<b>Hobbies:</b> <?php echo $hobbies; ?><br><br>
-
-<b>Biography:</b> <?php echo $bio; ?><br><br>
-
-<a href="index.php">Create Another Profile</a>
+            <a href="index.php" class="btn btn-secondary mt-3">Create Another Profile</a>
+        </div>
+        </div>
+    </div>
+</div>
 
 </body>
 </html>
